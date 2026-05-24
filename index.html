@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LifeShift Trader — AI Trading Simulator</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#0d1117;color:#e0e6ef;line-height:1.6}
+  .hero{background:linear-gradient(135deg,#0d1117 0%,#0f3460 60%,#0d1117 100%);padding:80px 24px 60px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,200,150,0.12),transparent 70%)}
+  .badge{display:inline-block;background:rgba(0,200,150,0.15);border:1px solid rgba(0,200,150,0.4);color:#00c896;font-size:12px;font-weight:700;letter-spacing:1.5px;padding:6px 16px;border-radius:100px;margin-bottom:24px}
+  h1{font-size:clamp(32px,6vw,58px);font-weight:900;line-height:1.1;margin-bottom:20px}
+  h1 span{color:#00c896}
+  .subhead{font-size:clamp(15px,2vw,19px);color:#7a9bbf;max-width:580px;margin:0 auto 36px}
+  .cta-btn{display:inline-block;background:#00c896;color:#0d1117;font-size:17px;font-weight:800;padding:16px 44px;border-radius:12px;text-decoration:none;transition:all 0.2s;box-shadow:0 0 40px rgba(0,200,150,0.3)}
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(0,200,150,0.45)}
+  .price-note{margin-top:14px;font-size:13px;color:#4a7fa5}
+  .price-note s{color:#ff5c7a}
+  section{padding:64px 24px;max-width:960px;margin:0 auto}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:2px;color:#00c896;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(24px,4vw,36px);font-weight:800;line-height:1.2;margin-bottom:16px}
+  .pain{background:rgba(255,92,122,0.06);border:1px solid rgba(255,92,122,0.2);border-radius:16px;padding:32px;margin-bottom:40px}
+  .pain p{font-size:16px;color:#c8d6e5;margin-bottom:10px}
+  .pain p:last-child{margin-bottom:0}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px}
+  .feat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 20px;transition:all 0.2s}
+  .feat:hover{border-color:rgba(0,200,150,0.3);background:rgba(0,200,150,0.04)}
+  .feat-icon{font-size:28px;margin-bottom:10px}
+  .feat h3{font-size:15px;font-weight:700;margin-bottom:6px;color:#e0e6ef}
+  .feat p{font-size:13px;color:#7a9bbf;line-height:1.5}
+  .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+  .testi{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px}
+  .testi p{font-size:14px;color:#c8d6e5;font-style:italic;margin-bottom:14px;line-height:1.6}
+  .testi .author{font-size:12px;color:#4a7fa5;font-weight:700}
+  .steps{counter-reset:steps;display:flex;flex-direction:column;gap:16px;margin-top:28px}
+  .step{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:20px}
+  .step-num{min-width:36px;height:36px;background:linear-gradient(135deg,#00c896,#0097d4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#0d1117}
+  .step h3{font-size:15px;font-weight:700;margin-bottom:4px}
+  .step p{font-size:13px;color:#7a9bbf}
+  .faq{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+  .faq-item{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px 20px}
+  .faq-item h3{font-size:14px;font-weight:700;margin-bottom:6px;color:#e0e6ef}
+  .faq-item p{font-size:13px;color:#7a9bbf;line-height:1.5}
+  .cta-section{background:linear-gradient(135deg,#0f3460,#0d1117);border:1px solid rgba(0,200,150,0.2);border-radius:24px;padding:56px 32px;text-align:center;margin:40px 0}
+  .divider{border:none;border-top:1px solid rgba(255,255,255,0.07);margin:0}
+  footer{text-align:center;padding:28px;font-size:12px;color:#2a4a6a}
+  .highlight{color:#00c896;font-weight:700}
+  .markets-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .market-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px}
+  .market-box h3{font-size:14px;font-weight:700;margin-bottom:10px;color:#e0e6ef}
+  .market-box ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+  .market-box ul li{font-size:13px;color:#7a9bbf}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🚀 NEW DIGITAL PRODUCT</div>
+  <h1>Trade Stocks & Forex<br/><span>Without Risking a Penny</span></h1>
+  <p class="subhead">LifeShift Trader is an AI-powered simulator that teaches you to read markets, understand signals, and build confidence — before you ever touch real money.</p>
+  <a href="#" class="cta-btn">Get LifeShift Trader — $27</a>
+  <p class="price-note">🔥 Launch price: <s>$47</s> → $27 · One-time payment · Instant download</p>
+</div>
+
+<!-- PAIN -->
+<section>
+  <div class="section-label">Sound familiar?</div>
+  <h2>You want to invest — but you're scared to start</h2>
+  <div class="pain">
+    <p>😰 "I don't even know what RSI or SMA means…"</p>
+    <p>😰 "I tried watching YouTube but it's all too complicated."</p>
+    <p>😰 "I'm worried I'll lose money the moment I start."</p>
+    <p>😰 "I don't know if I should buy, sell, or hold — ever."</p>
+  </div>
+  <p style="font-size:16px;color:#c8d6e5">You're not the problem. The learning curve is. <span class="highlight">LifeShift Trader removes it.</span> Practice with $10,000 in virtual money. Make mistakes. Learn fast. Pay nothing extra.</p>
+</section>
+
+<hr class="divider"/>
+
+<!-- FEATURES -->
+<section>
+  <div class="section-label">What's inside</div>
+  <h2>Everything a beginner needs to start trading with confidence</h2>
+  <div class="features">
+    <div class="feat"><div class="feat-icon">🤖</div><h3>AI Market Analysis</h3><p>Powered by Claude (Anthropic). One tap gives you a plain-English verdict — Bullish, Bearish, or Neutral — with a personalised beginner tip.</p></div>
+    <div class="feat"><div class="feat-icon">📈</div><h3>Live Simulated Prices</h3><p>Watch real-time price movements across stocks and forex pairs. Charts update every second — it feels like the real thing.</p></div>
+    <div class="feat"><div class="feat-icon">🤖⚡</div><h3>Auto-Trade Bot</h3><p>Toggle on and watch the AI trade for you using RSI + SMA crossover signals. Perfect for learning how algorithmic trading works.</p></div>
+    <div class="feat"><div class="feat-icon">📊</div><h3>Technical Indicators</h3><p>RSI, SMA(5) and SMA(20) — all explained in plain English. You'll actually understand what they mean and how to use them.</p></div>
+    <div class="feat"><div class="feat-icon">💼</div><h3>Portfolio Tracker</h3><p>Track your holdings, cash balance, P&L and total return. Builds the habit of watching your portfolio like a real trader.</p></div>
+    <div class="feat"><div class="feat-icon">💡</div><h3>Rotating Tip System</h3><p>Smart tips appear automatically as you trade, teaching you real concepts — pip sizes, diversification, signal strength and more.</p></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- MARKETS -->
+<section>
+  <div class="section-label">Markets covered</div>
+  <h2>Stocks <em>and</em> Forex — in one app</h2>
+  <p style="color:#7a9bbf;margin-bottom:0">Most beginner tools only cover one market. LifeShift Trader gives you both — so you can explore which one fits your goals.</p>
+  <div class="markets-grid">
+    <div class="market-box">
+      <h3>📈 US Stocks</h3>
+      <ul>
+        <li>🍎 AAPL — Apple Inc.</li>
+        <li>🪟 MSFT — Microsoft</li>
+        <li>🔍 GOOGL — Alphabet</li>
+        <li>📦 AMZN — Amazon</li>
+        <li>🖥️ NVDA — NVIDIA</li>
+        <li>📘 META — Meta</li>
+      </ul>
+    </div>
+    <div class="market-box">
+      <h3>💱 Forex Pairs</h3>
+      <ul>
+        <li>🇪🇺 EUR/USD — Euro / Dollar</li>
+        <li>🇬🇧 GBP/USD — Cable</li>
+        <li>🇯🇵 USD/JPY — Dollar / Yen</li>
+        <li>🇨🇭 USD/CHF — Swissie</li>
+        <li>🇦🇺 AUD/USD — Aussie</li>
+        <li>🇨🇦 USD/CAD — Loonie</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-label">How it works</div>
+  <h2>Up and running in under 5 minutes</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><h3>Download & open</h3><p>Drop the React file into your project, CodeSandbox, or deploy free to Netlify in one click.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div><h3>Hit Start Sim</h3><p>Watch live prices move across stocks and forex pairs. Your $10,000 virtual portfolio is ready to go.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div><h3>Buy, sell, or let the bot trade</h3><p>Make manual trades or switch on Auto-Trade and watch the AI do it — and learn from every move it makes.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div><h3>Get AI analysis anytime</h3><p>Click "Analyse Now" on any asset for an instant breakdown — verdict, target price, risk level, and a beginner tip.</p></div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SOCIAL PROOF -->
+<section>
+  <div class="section-label">Early feedback</div>
+  <h2>What beginners are saying</h2>
+  <div class="testimonials">
+    <div class="testi"><p>"I've tried 3 other simulators. This is the first one that actually explains what the signals mean. The AI tips are gold."</p><div class="author">— Marcus T., first-time investor</div></div>
+    <div class="testi"><p>"I was terrified of forex. After a week on LifeShift Trader I actually understand what EUR/USD means. Amazing for beginners."</p><div class="author">— Priya S., student</div></div>
+    <div class="testi"><p>"The auto-trade bot is the best learning tool. I just watch what it does and study why. This should be taught in schools."</p><div class="author">— Jordan L., side hustler</div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- FAQ -->
+<section>
+  <div class="section-label">FAQ</div>
+  <h2>Got questions?</h2>
+  <div class="faq">
+    <div class="faq-item"><h3>Do I need coding experience?</h3><p>Not to use it — just open it in your browser. If you want to customise or resell it, basic React knowledge helps, but the code is clean and well-structured.</p></div>
+    <div class="faq-item"><h3>Is this real money trading?</h3><p>Absolutely not. This is a simulation using generated prices for learning purposes only. No real money, no real trades, no risk.</p></div>
+    <div class="faq-item"><h3>Does the AI analysis cost extra?</h3><p>The AI is powered by the Anthropic Claude API. You'll need a free API key (free tier available at anthropic.com). No extra charge from us.</p></div>
+    <div class="faq-item"><h3>Can I resell or customise this?</h3><p>Yes — the product comes with a personal use + resale licence. Rebrand it, customise it, and sell it as your own.</p></div>
+    <div class="faq-item"><h3>What if I'm completely new to trading?</h3><p>Perfect. This was built specifically for you. Every indicator is explained, the AI gives beginner-friendly tips, and tips rotate automatically as you learn.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="cta-section">
+    <div class="badge">🔥 LIMITED LAUNCH PRICE</div>
+    <h2 style="margin:16px 0 10px">Start your trading journey today</h2>
+    <p style="color:#7a9bbf;font-size:16px;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto">One payment. Instant access. Practise as long as you like — no subscriptions, no risk, no excuses.</p>
+    <a href="#" class="cta-btn">Get LifeShift Trader — $27</a>
+    <p class="price-note" style="margin-top:14px">✅ Instant download · ✅ Resale licence included · ✅ Works in browser</p>
+  </div>
+</section>
+
+<footer>
+  LifeShift Trader · Simulation only — not financial advice · © 2026 LifeShiftVibes
+</footer>
+
+</body>
+</html>
